@@ -1,0 +1,73 @@
+{
+  "POST /api/students": {
+    "description": "ลงทะเบียนนักศึกษาใหม่",
+    "request_body": {
+      "username": "somchai69",
+      "password": "MySecretPassword123",
+      "fullname": "นายสมชาย ใจดี",
+      "email": "somchai.j@example.com",
+      "birthdate": "2008-05-14",
+      "gender": "male",
+      "level": "ปวช.1",
+      "interests": [
+        "Web Design",
+        "Coding"
+      ],
+      "address": "123 ถนนตลาดใหม่ อำเภอเมือง จังหวัดสุราษฎร์ธานี 84000"
+    },
+    "response_201_created": {
+      "status": "success",
+      "message": "ลงทะเบียนนักศึกษาใหม่สำเร็จ",
+      "data": {
+        "id": 1,
+        "username": "somchai69",
+        "fullname": "นายสมชาย ใจดี",
+        "email": "somchai.j@example.com",
+        "birthdate": "2008-05-14",
+        "gender": "male",
+        "level": "ปวช.1",
+        "interests": [
+          "Web Design",
+          "Coding"
+        ],
+        "address": "123 ถนนตลาดใหม่ อำเภอเมือง จังหวัดสุราษฎร์ธานี 84000"
+      }
+    },
+    "response_400_bad_request": {
+      "status": "error",
+      "message": "ข้อมูลไม่ครบถ้วน กรุณากรอก username และ password ให้ครบ",
+      "data": null
+    }
+  },
+  "PATCH /api/students/:id": {
+    "description": "แก้ไขข้อมูลนักศึกษาบางส่วน",
+    "request_body": {
+      "level": "ปวช.2",
+      "email": "somchai.new@example.com",
+      "interests": [
+        "Web Design",
+        "Database",
+        "Coding"
+      ]
+    },
+    "response_200_ok": {
+      "status": "success",
+      "message": "อัปเดตข้อมูลนักศึกษาสำเร็จ",
+      "data": {
+        "id": 1,
+        "username": "somchai69",
+        "fullname": "นายสมชาย ใจดี",
+        "email": "somchai.new@example.com",
+        "birthdate": "2008-05-14",
+        "gender": "male",
+        "level": "ปวช.2",
+        "interests": [
+          "Web Design",
+          "Database",
+          "Coding"
+        ],
+        "address": "123 ถนนตลาดใหม่ อำเภอเมือง จังหวัดสุราษฎร์ธานี 84000"
+      }
+    }
+  }
+}
